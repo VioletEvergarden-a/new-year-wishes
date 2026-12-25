@@ -67,7 +67,7 @@
   }
   .wish-card {
     position: absolute; left: 0; top: 0;
-    width: 132px; height: 46px; margin-left: -66px; margin-top: -23px;
+    width: 132px; min-height: 46px; margin-left: -66px; margin-top: -23px;
     padding: 4px 7px 5px;
     border-radius: 8px;
     background: var(--bg, #fff);
@@ -81,9 +81,7 @@
   .wc-tag { font-size: 8px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
   .wc-msg {
     font-size: 11px; font-weight: 700; line-height: 1.3; margin-top: 1px;
-    color: var(--ink);
-    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
-    overflow: hidden;
+    color: var(--ink); white-space: normal; overflow-wrap: anywhere;
   }
   .tree-star {
     position: absolute; left: 0; top: 0; width: 42px; height: 42px;
@@ -259,13 +257,14 @@
   ];
   const customBg = 'linear-gradient(135deg,#fffdf0,#ffe9b8)';
 
-  // 五层圆锥形树冠，合计 44 张卡片，与 44 条祝福一一对应
+  // 六层圆锥形树冠，合计 81 张卡片，层层叠叠更饱满
   const layers = [
-    { y: -215, r: 46,  count: 4 },
-    { y: -145, r: 84,  count: 6 },
-    { y: -65,  r: 122, count: 8 },
-    { y: 25,   r: 160, count: 11 },
-    { y: 125,  r: 196, count: 15 }
+    { y: -225, r: 42,  count: 5 },
+    { y: -165, r: 74,  count: 8 },
+    { y: -100, r: 106, count: 11 },
+    { y: -25,  r: 138, count: 15 },
+    { y: 55,   r: 170, count: 19 },
+    { y: 135,  r: 200, count: 23 }
   ];
 
   const stage = document.getElementById('stage');
@@ -318,6 +317,7 @@
   function addCard(text, emoji, layer, baseAngle, isCustom) {
     const el = makeCardEl(text, emoji, isCustom ? customBg : palettes[cards.length % palettes.length], isCustom);
     tree3d.appendChild(el);
+    el.style.marginTop = (-el.offsetHeight / 2) + 'px';
     cards.push({ el, y: layer.y, r: layer.r, angle: baseAngle, custom: !!isCustom });
   }
 
@@ -339,7 +339,7 @@
     for (let i = 0; i < 6; i++) {
       const trunk = document.createElement('div');
       trunk.className = 'trunk-card';
-      trunk.style.transform = `rotateY(${i * 60}deg) translateZ(14px)`;
+      trunk.style.transform = `translate3d(0,170px,0) rotateY(${i * 60}deg) translateZ(14px)`;
       tree3d.appendChild(trunk);
     }
 
@@ -347,14 +347,14 @@
     const star = document.createElement('div');
     star.className = 'tree-star';
     star.innerHTML = '<svg viewBox="0 0 100 100" width="42" height="42"><path d="M50 4 L61 36 L95 36 L67 56 L77 90 L50 70 L23 90 L33 56 L5 36 L39 36 Z" fill="#fde047" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/></svg>';
-    star.style.transform = 'translate3d(0,-262px,0)';
+    star.style.transform = 'translate3d(0,-270px,0)';
     tree3d.appendChild(star);
 
     // 自定义祝福卡片
     customWishes.forEach((text, ci) => {
-      for (let k = 0; k < 3; k++) {
+      for (let k = 0; k < 6; k++) {
         const layer = layers[(ci + k + 1) % layers.length];
-        addCard(text, '✨', layer, (k * 117 + ci * 43) % 360, true);
+        addCard(text, '✨', layer, (k * 61 + ci * 43) % 360, true);
       }
     });
     layoutCards();
@@ -470,13 +470,13 @@
     if (customWishes.length >= 10) { toast('最多放 10 句自定义祝福哦'); return; }
     const ci = customWishes.length;
     customWishes.push(text);
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < 6; k++) {
       const layer = layers[(ci + k + 1) % layers.length];
-      addCard(text, '✨', layer, (k * 117 + ci * 43) % 360, true);
+      addCard(text, '✨', layer, (k * 61 + ci * 43) % 360, true);
     }
     syncUrl();
     inputModal.classList.remove('on');
-    toast('已生成 3 张新卡片，挂到圣诞树上啦 ✨');
+    toast('已生成 6 张新卡片，挂到圣诞树上啦 ✨');
   });
 
   document.getElementById('btnReplay').addEventListener('click', () => {
