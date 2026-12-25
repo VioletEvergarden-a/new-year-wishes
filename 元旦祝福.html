@@ -263,16 +263,16 @@
 
   // 根据半径计算同圈最多可放卡片数，保证相邻弦长 > 卡片宽度，避免穿模
   function ringCount(r) {
-    const minChord = 100;
+    const minChord = 96;
     if (r < 35) return 1;
     if (2 * r <= minChord) return 2;
     return Math.max(2, Math.floor(Math.PI / Math.asin(minChord / (2 * r))));
   }
-  // 八层双圈紧密排布：层间距 44px 小于卡片高度，树身不留空隙
+  // 十一层双圈紧密排布：层间距 30px 小于卡片高度，同圈首尾相接，不留空隙
   const layers = [];
-  for (let i = 0; i < 8; i++) {
-    const y = -230 + i * 44;
-    const r = 48 + i * 21.7;
+  for (let i = 0; i < 11; i++) {
+    const y = -230 + i * 30;
+    const r = 48 + i * 15.2;
     const innerR = r - 28;
     layers.push({
       y,
@@ -357,7 +357,7 @@
     for (let i = 0; i < 6; i++) {
       const trunk = document.createElement('div');
       trunk.className = 'trunk-card';
-      trunk.style.transform = `translate3d(0,140px,0) rotateY(${i * 60}deg) translateZ(14px)`;
+      trunk.style.transform = `translate3d(0,132px,0) rotateY(${i * 60}deg) translateZ(14px)`;
       tree3d.appendChild(trunk);
     }
 
@@ -421,9 +421,13 @@
     }
   }
 
-  function tick() {
-    if (!dragging) rotY += 0.11;
-    if (rotY > 360) rotY -= 360;
+  let lastFrame = 0;
+  function tick(ts) {
+    if (!ts) ts = performance.now();
+    if (!lastFrame) lastFrame = ts;
+    const dt = Math.min(ts - lastFrame, 50);
+    lastFrame = ts;
+    if (!dragging) rotY = (rotY + dt * 0.006) % 360; // 6°/秒，60 秒一圈
     layoutCards();
     drawSnow();
     requestAnimationFrame(tick);
@@ -518,7 +522,7 @@
   window.addEventListener('resize', resize);
   resize();
   buildTree();
-  tick();
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
