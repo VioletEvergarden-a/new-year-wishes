@@ -67,7 +67,7 @@
   }
   .wish-card {
     position: absolute; left: 0; top: 0;
-    width: 96px; min-height: 40px; margin-left: -48px; margin-top: -20px;
+    width: var(--cw, 96px); min-height: 40px; margin-left: calc(var(--cw, 96px) / -2); margin-top: -20px;
     padding: 3px 5px 4px;
     border-radius: 7px;
     background: var(--bg, #fff);
@@ -80,9 +80,9 @@
     text-align: center;
   }
   .wish-card.custom { border: 1px solid rgba(245,180,80,.85); box-shadow: 0 3px 14px rgba(245,180,80,.38); }
-  .wc-tag { font-size: 7px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+  .wc-tag { font-size: var(--ts, 7px); line-height: 1.2; color: var(--muted); white-space: nowrap; }
   .wc-msg {
-    font-size: 9.5px; font-weight: 700; line-height: 1.3; margin-top: 1px;
+    font-size: var(--fs, 9.5px); font-weight: 700; line-height: 1.3; margin-top: 1px;
     color: var(--ink); white-space: normal; overflow-wrap: anywhere;
   }
   .tree-star {
@@ -261,26 +261,24 @@
   ];
   const customBg = 'linear-gradient(135deg,#fffdf0,#ffe9b8)';
 
-  // 根据半径计算同圈最多可放卡片数，保证相邻弦长 > 卡片宽度，避免穿模
-  function ringCount(r) {
-    const minChord = 96;
-    if (r < 35) return 1;
-    if (2 * r <= minChord) return 2;
-    return Math.max(2, Math.floor(Math.PI / Math.asin(minChord / (2 * r))));
+  // 按半径自适应卡片尺寸与张数，保证同圈弦长 > 卡片宽度，避免穿模
+  function ringSpec(r) {
+    const w = Math.min(96, Math.max(42, Math.floor(2 * r * 0.9)));
+    const minChord = w + 2;
+    let count;
+    if (2 * r <= minChord) count = r < 20 ? 1 : 2;
+    else count = Math.max(2, Math.floor(Math.PI / Math.asin(minChord / (2 * r))));
+    return { r, w, count };
   }
-  // 十一层双圈紧密排布：层间距 30px 小于卡片高度，同圈首尾相接，不留空隙
+  // 十四层双圈紧密排布：从树尖到树底全部围满，层间距 30px 不留空隙
   const layers = [];
-  for (let i = 0; i < 11; i++) {
-    const y = -230 + i * 30;
-    const r = 48 + i * 15.2;
+  for (let i = 0; i < 14; i++) {
+    const y = -290 + i * 30;
+    const r = 24 + i * 13.54;
     const innerR = r - 28;
-    layers.push({
-      y,
-      rings: [
-        { r: r, count: ringCount(r) },
-        { r: innerR, count: ringCount(innerR) }
-      ]
-    });
+    const rings = [ringSpec(r)];
+    if (innerR >= 16) rings.push(ringSpec(innerR));
+    layers.push({ y, rings });
   }
 
   const stage = document.getElementById('stage');
@@ -315,10 +313,13 @@
     return a;
   }
 
-  function makeCardEl(text, emoji, bg, isCustom) {
+  function makeCardEl(text, emoji, bg, isCustom, w) {
     const el = document.createElement('div');
     el.className = 'wish-card' + (isCustom ? ' custom' : '');
     el.style.setProperty('--bg', bg);
+    el.style.setProperty('--cw', w + 'px');
+    el.style.setProperty('--fs', (9.5 * w / 96).toFixed(1) + 'px');
+    el.style.setProperty('--ts', (7 * w / 96).toFixed(1) + 'px');
     el.innerHTML = '<div class="wc-tag">圣诞节快乐 🎄</div><div class="wc-msg"></div>';
     el.querySelector('.wc-msg').textContent = text + ' ' + emoji;
     el.addEventListener('click', () => {
@@ -330,11 +331,11 @@
     return el;
   }
 
-  function addCard(text, emoji, layer, baseAngle, isCustom) {
-    const el = makeCardEl(text, emoji, isCustom ? customBg : palettes[cards.length % palettes.length], isCustom);
+  function addCard(text, emoji, ring, y, baseAngle, isCustom) {
+    const el = makeCardEl(text, emoji, isCustom ? customBg : palettes[cards.length % palettes.length], isCustom, ring.w);
     tree3d.appendChild(el);
     el.style.marginTop = (-el.offsetHeight / 2) + 'px';
-    cards.push({ el, y: layer.y, r: layer.r, angle: baseAngle, custom: !!isCustom });
+    cards.push({ el, y, r: ring.r, angle: baseAngle, custom: !!isCustom });
   }
 
   function buildTree() {
@@ -347,7 +348,7 @@
         for (let i = 0; i < ring.count; i++) {
           const angle = (i / ring.count) * 360 + li * 17 + ri * 36;
           const [text, emoji] = pool[idx % pool.length];
-          addCard(text, emoji, { y: layer.y, r: ring.r }, angle, false);
+          addCard(text, emoji, ring, layer.y, angle, false);
           idx++;
         }
       });
@@ -357,7 +358,7 @@
     for (let i = 0; i < 6; i++) {
       const trunk = document.createElement('div');
       trunk.className = 'trunk-card';
-      trunk.style.transform = `translate3d(0,132px,0) rotateY(${i * 60}deg) translateZ(14px)`;
+      trunk.style.transform = `translate3d(0,155px,0) rotateY(${i * 60}deg) translateZ(14px)`;
       tree3d.appendChild(trunk);
     }
 
@@ -366,7 +367,7 @@
       for (let k = 0; k < 8; k++) {
         const layer = layers[(ci + k + 1) % layers.length];
         const ring = layer.rings[k % layer.rings.length];
-        addCard(text, '✨', { y: layer.y, r: Math.max(18, ring.r - 60) }, (k * 47 + ci * 43) % 360, true);
+        addCard(text, '✨', ringSpec(Math.max(18, ring.r - 60)), layer.y, (k * 47 + ci * 43) % 360, true);
       }
     });
     layoutCards();
@@ -489,7 +490,7 @@
     for (let k = 0; k < 8; k++) {
       const layer = layers[(ci + k + 1) % layers.length];
       const ring = layer.rings[k % layer.rings.length];
-      addCard(text, '✨', { y: layer.y, r: Math.max(18, ring.r - 60) }, (k * 47 + ci * 43) % 360, true);
+      addCard(text, '✨', ringSpec(Math.max(18, ring.r - 60)), layer.y, (k * 47 + ci * 43) % 360, true);
     }
     syncUrl();
     inputModal.classList.remove('on');
