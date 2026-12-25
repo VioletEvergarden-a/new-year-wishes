@@ -3,157 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#e8f0ea">
-<title>圣诞节快乐 · 给你的一屏祝福</title>
-<meta name="description" content="圣诞节快乐，把满满的祝福送给你～">
-<meta property="og:title" content="圣诞节快乐 · 给你的一屏祝福">
-<meta property="og:description" content="点开有惊喜，一屏都是给你的圣诞祝福 🎄">
+<meta name="theme-color" content="#0c1b2e">
+<title>圣诞节快乐 · 粒子圣诞树</title>
+<meta name="description" content="点一点圣诞树上的光点，收下属于你的圣诞祝福～">
+<meta property="og:title" content="圣诞节快乐 · 粒子圣诞树">
+<meta property="og:description" content="点一点树上的光点，每一颗都藏着一句圣诞祝福 🎄">
 <meta property="og:type" content="website">
 <style>
-  :root {
-    --ink: #2f2b2b;
-    --muted: #9c918d;
-  }
+  :root { --ink: #2f2b2b; --muted: #9c918d; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    background: radial-gradient(circle at 30% 20%, #f2f7f2, #d3e4d9 60%, #c4d7cf);
+    background: radial-gradient(circle at 30% 20%, #162b45, #07111f 70%);
     display: flex; align-items: center; justify-content: center;
     color: var(--ink);
   }
-
   .stage {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    max-width: 430px;
-    max-height: 932px;
-    overflow: hidden;
+    position: relative; width: 100%; height: 100%;
+    max-width: 430px; max-height: 932px; overflow: hidden;
     background:
-      radial-gradient(circle at 18% 14%, rgba(255,255,255,.85), transparent 40%),
-      radial-gradient(circle at 85% 28%, rgba(255,220,220,.75), transparent 38%),
-      radial-gradient(circle at 25% 78%, rgba(230,246,230,.8), transparent 42%),
-      linear-gradient(165deg, #eef5ef 0%, #e2eee6 42%, #f2e8e6 100%);
-    box-shadow: 0 24px 70px rgba(60,80,120,.28);
+      radial-gradient(circle at 50% 28%, rgba(255,214,140,.16), transparent 45%),
+      radial-gradient(circle at 20% 80%, rgba(74,222,128,.12), transparent 42%),
+      linear-gradient(180deg, #0b1a2e 0%, #122b43 52%, #0a1b2c 100%);
+    box-shadow: 0 24px 70px rgba(0,0,0,.5);
   }
-  @media (min-width: 460px) {
-    body { padding: 20px; }
-    .stage { border-radius: 28px; }
-  }
+  @media (min-width: 460px) { body { padding: 20px; } .stage { border-radius: 28px; } }
 
-  /* 背景雪景纹理与卡通小熊 */
-  .bg-art {
-    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-  }
-  .bg-art::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(255,255,255,.85) 1.2px, transparent 1.3px);
-    background-size: 26px 26px; opacity: .45;
-  }
-  .bear {
-    position: absolute; left: 50%; top: 52%;
-    width: 330px; transform: translate(-50%, -50%) rotate(-8deg);
-    opacity: .55; filter: drop-shadow(0 8px 18px rgba(120,110,140,.12));
-  }
-  .glow {
-    position: absolute; border-radius: 50%; filter: blur(2px);
-    background: radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 70%);
-  }
-  #snow { position: absolute; inset: 0; pointer-events: none; }
-
+  #tree { position: absolute; inset: 0; display: block; }
   .header {
-    position: absolute; top: 14px; left: 0; right: 0; z-index: 3;
+    position: absolute; top: 18px; left: 0; right: 0; z-index: 3;
     text-align: center; pointer-events: none;
   }
-  .header .badge {
-    display: inline-block; padding: 5px 14px; border-radius: 999px;
-    background: rgba(255,255,255,.65); backdrop-filter: blur(6px);
-    font-size: 12px; letter-spacing: 1px; color: #8b7f7c;
-    box-shadow: 0 2px 8px rgba(120,120,150,.08);
+  .badge {
+    display: inline-block; padding: 6px 16px; border-radius: 999px;
+    background: rgba(255,255,255,.12); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.16);
+    font-size: 13px; letter-spacing: 1px; color: #fff8e7;
+    box-shadow: 0 4px 16px rgba(0,0,0,.2);
   }
-
-  .cards { position: absolute; inset: 0; z-index: 2; }
-  .card {
-    position: absolute;
-    padding: 6px 12px 8px;
-    border-radius: 10px;
-    background: var(--bg, #fff);
-    box-shadow: 0 3px 12px rgba(85,95,125,.12), inset 0 1px 0 rgba(255,255,255,.7);
-    cursor: pointer;
-    opacity: 0;
-    transform: translate(var(--from-x, 0px), var(--from-y, 14px)) scale(.6) rotate(var(--rot, 0deg));
-    transition: opacity .36s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s;
-    user-select: none;
+  .tip {
+    position: absolute; left: 0; right: 0; bottom: 88px; z-index: 3;
+    text-align: center; font-size: 12px; color: rgba(255,255,255,.68);
+    letter-spacing: .5px; pointer-events: none;
   }
-  .card.show { opacity: 1; transform: translate(0, 0) scale(1) rotate(var(--rot, 0deg)); }
-  .card:active { filter: brightness(.98); }
-  .card .tag {
-    font-size: 10.5px; line-height: 1.3; color: var(--muted);
-    white-space: nowrap; letter-spacing: .2px;
-  }
-  .card .msg {
-    font-size: clamp(14px, 3.9vw, 17px); font-weight: 600;
-    line-height: 1.35; margin-top: 1px; text-align: center;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .card.left .msg { text-align: left; }
-
-  .toolbar {
-    position: absolute; right: 12px; bottom: 74px; z-index: 6;
-    display: flex; flex-direction: column; gap: 9px; align-items: center;
-  }
-  .round-btn {
-    width: 48px; height: 48px; border: none; border-radius: 50%;
-    background: rgba(255,255,255,.88); backdrop-filter: blur(6px);
-    box-shadow: 0 4px 14px rgba(90,100,130,.18);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 18px; cursor: pointer; color: #6b6360;
-    transition: transform .18s;
-  }
-  .round-btn span { font-size: 9px; margin-top: 1px; }
-  .round-btn:active { transform: scale(.9); }
-
   .footer {
-    position: absolute; left: 12px; right: 12px; bottom: 16px; z-index: 6;
-    display: flex; gap: 8px;
+    position: absolute; left: 14px; right: 14px; bottom: 20px; z-index: 6;
+    display: flex; gap: 9px;
   }
   .pill {
-    flex: 1; border: none; border-radius: 999px; padding: 11px 8px;
-    font-size: 13px; font-weight: 600; cursor: pointer;
-    background: rgba(255,255,255,.9); color: #5b5351;
-    box-shadow: 0 4px 14px rgba(90,100,130,.15);
+    flex: 1; border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
+    padding: 11px 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    background: rgba(255,255,255,.12); color: #fff; backdrop-filter: blur(6px);
     transition: transform .15s;
   }
   .pill:active { transform: scale(.96); }
   .pill.primary {
-    background: linear-gradient(135deg, #ff7b8a, #ff9a7b);
-    color: #fff;
+    background: linear-gradient(135deg, #e85766, #f39a6b);
+    border-color: transparent;
   }
-
   .toast {
-    position: absolute; left: 50%; bottom: 78px; z-index: 10;
+    position: absolute; left: 50%; bottom: 92px; z-index: 10;
     transform: translateX(-50%) translateY(10px);
-    background: rgba(45,42,48,.85); color: #fff;
+    background: rgba(20,24,36,.9); color: #fff;
     padding: 8px 16px; border-radius: 999px; font-size: 12px;
-    opacity: 0; pointer-events: none; transition: all .25s;
-    white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: all .25s; white-space: nowrap;
   }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   .modal {
     position: absolute; inset: 0; z-index: 20;
-    background: rgba(40,42,60,.38); backdrop-filter: blur(4px);
+    background: rgba(5,12,24,.5); backdrop-filter: blur(4px);
     display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity .25s;
-    padding: 24px;
+    opacity: 0; pointer-events: none; transition: opacity .25s; padding: 28px;
   }
   .modal.on { opacity: 1; pointer-events: auto; }
   .modal-card {
-    width: 100%; padding: 22px 20px 26px; border-radius: 18px;
-    background: linear-gradient(160deg, #fff, #fff5f7);
-    box-shadow: 0 20px 50px rgba(50,50,80,.25);
-    text-align: center; transform: scale(.85); transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+    width: 100%; padding: 24px 20px 26px; border-radius: 18px;
+    background: linear-gradient(160deg, #fff, #fff4f5);
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    text-align: center; transform: scale(.85);
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
   }
   .modal.on .modal-card { transform: scale(1); }
   .modal-card .deco { font-size: 34px; }
@@ -164,53 +94,20 @@
 </head>
 <body>
 <div class="stage" id="stage">
-  <div class="bg-art">
-    <div class="glow" style="width:120px;height:120px;left:8%;top:12%"></div>
-    <div class="glow" style="width:90px;height:90px;right:10%;top:35%"></div>
-    <div class="glow" style="width:140px;height:140px;left:12%;bottom:14%"></div>
-    <svg class="bear" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <ellipse cx="150" cy="278" rx="88" ry="12" fill="#b9c2d8" opacity=".45"/>
-      <circle cx="72" cy="96" r="30" fill="#f2d3ab"/>
-      <circle cx="228" cy="96" r="30" fill="#f2d3ab"/>
-      <circle cx="72" cy="96" r="16" fill="#f6b8c2"/>
-      <circle cx="228" cy="96" r="16" fill="#f6b8c2"/>
-      <ellipse cx="150" cy="170" rx="92" ry="96" fill="#f5dcb8"/>
-      <circle cx="150" cy="108" r="72" fill="#f7e2c2"/>
-      <ellipse cx="150" cy="132" rx="34" ry="26" fill="#fff3e2"/>
-      <ellipse cx="150" cy="124" rx="11" ry="8" fill="#6b5548"/>
-      <path d="M144 136c4 4 8 4 12 0" stroke="#6b5548" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="122" cy="102" r="5.5" fill="#4a3b34"/>
-      <circle cx="178" cy="102" r="5.5" fill="#4a3b34"/>
-      <circle cx="104" cy="116" r="9" fill="#f8b8c0" opacity=".7"/>
-      <circle cx="196" cy="116" r="9" fill="#f8b8c0" opacity=".7"/>
-      <path d="M106 166c26 14 62 14 88 0" stroke="#e85d6d" stroke-width="18" stroke-linecap="round"/>
-      <path d="M186 166l18 42-28-8z" fill="#e85d6d"/>
-      <rect x="116" y="204" width="68" height="56" rx="10" fill="#ffcf8a" stroke="#e5a95e" stroke-width="3"/>
-      <path d="M150 204v56M116 228h68" stroke="#e85d6d" stroke-width="9"/>
-      <path d="M150 204c-14-22-34-8-14 0M150 204c14-22 34-8 14 0" fill="#ff8f9c" stroke="#e85d6d" stroke-width="3"/>
-    </svg>
-    <canvas id="snow"></canvas>
-  </div>
-
+  <canvas id="tree"></canvas>
   <div class="header"><div class="badge">🎄 圣诞节快乐</div></div>
-  <div class="cards" id="cards"></div>
-
-  <div class="toolbar">
-    <button class="round-btn" id="btnMore" title="再弹一张">✨<span>加一张</span></button>
-    <button class="round-btn" id="btnShare" title="分享">🔗<span>分享</span></button>
-  </div>
+  <div class="tip">轻点树上的任意光点，收下它藏着的祝福 ✨</div>
   <div class="footer">
-    <button class="pill" id="btnReplay">↻ 再放一遍</button>
-    <button class="pill primary" id="btnWish">💌 送你祝福</button>
+    <button class="pill" id="btnReplay">↻ 换一棵树</button>
+    <button class="pill primary" id="btnShare">🔗 分享祝福</button>
   </div>
   <div class="toast" id="toast"></div>
-
   <div class="modal" id="modal">
     <div class="modal-card">
-      <div class="deco" id="mDeco">🎉</div>
+      <div class="deco" id="mDeco">🎄</div>
       <div class="tag">圣诞节快乐</div>
       <div class="msg" id="mMsg"></div>
-      <div class="hint">轻点任意处关闭</div>
+      <div class="hint">轻点任意处继续点其他光点</div>
     </div>
   </div>
 </div>
@@ -264,43 +161,27 @@
     ['Merry Christmas · 圣诞快乐', '🎄']
   ];
 
-  const palettes = [
-    'linear-gradient(135deg,#fffdfd,#ffedf2)',
-    'linear-gradient(135deg,#f6fdf8,#e4f6ea)',
-    'linear-gradient(135deg,#f4faff,#e3f1ff)',
-    'linear-gradient(135deg,#fffdf4,#fff0d6)',
-    'linear-gradient(135deg,#fbf8ff,#efe8ff)',
-    'linear-gradient(135deg,#ffffff,#f7f9ff)'
-  ];
+  const greens = ['#4ade80', '#22c55e', '#16a34a', '#86efac', '#34d399', '#6ee7b7'];
+  const lights = ['#fde047', '#fbbf24', '#fb7185', '#f472b6', '#93c5fd', '#fff7ed'];
+  const trunkColors = ['#b4784a', '#c98b5b', '#9c623b'];
+  const starColors = ['#fef08a', '#fde047', '#fbbf24', '#fffbeb'];
 
-  const CARD_COUNT = 40;
-
-  // 每次随机生成屏幕任意位置，且弹出顺序打乱
-  function randomLayout() {
-    const arr = [];
-    for (let i = 0; i < CARD_COUNT; i++) {
-      const w = 58 + Math.random() * 26;
-      arr.push([
-        3 + Math.random() * 88,                 // top %
-        Math.max(2, Math.min(98 - w, 2 + Math.random() * 34)), // left %
-        w,                                      // width %
-        (Math.random() - 0.5) * 4               // rotate deg
-      ]);
-    }
-    return arr;
-  }
-
-  const cardsEl = document.getElementById('cards');
   const stage = document.getElementById('stage');
-  const toastEl = document.getElementById('toast');
+  const canvas = document.getElementById('tree');
+  const ctx = canvas.getContext('2d');
   const modal = document.getElementById('modal');
   const mMsg = document.getElementById('mMsg');
   const mDeco = document.getElementById('mDeco');
-
-  let pool = [];
-  let extraCount = 0;
+  const toastEl = document.getElementById('toast');
   let toastTimer;
-  let topLayer = 3;
+
+  let W = 0, H = 0, dpr = 1;
+  let particles = [];
+  let snow = [];
+  let stars = [];
+  let active = null;
+  let hover = null;
+  let t = 0;
 
   function shuffle(a) {
     a = a.slice();
@@ -311,55 +192,149 @@
     return a;
   }
 
-  function makeCard(text, emoji, pos, index, delay) {
-    const el = document.createElement('div');
-    el.className = 'card' + (Math.random() < 0.28 ? ' left' : '');
-    el.style.top = pos[0] + '%';
-    el.style.left = pos[1] + '%';
-    el.style.width = pos[2] + '%';
-    el.style.setProperty('--rot', pos[3] + 'deg');
-    el.style.setProperty('--bg', palettes[Math.floor(Math.random() * palettes.length)]);
-    const angle = Math.random() * Math.PI * 2;
-    const dist = 60 + Math.random() * 120;
-    el.style.setProperty('--from-x', Math.round(Math.cos(angle) * dist) + 'px');
-    el.style.setProperty('--from-y', Math.round(Math.sin(angle) * dist) + 'px');
-    el.innerHTML = '<div class="tag">圣诞节快乐 🎄</div><div class="msg"></div>';
-    el.querySelector('.msg').textContent = text + ' ' + emoji;
-    el.addEventListener('click', () => openModal(text, emoji));
-    cardsEl.appendChild(el);
-    setTimeout(() => {
-      el.style.zIndex = String(++topLayer);
-      el.classList.add('show');
-    }, delay == null ? 40 + Math.random() * 300 : delay);
-    return el;
-  }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
 
-  function render() {
-    cardsEl.innerHTML = '';
-    extraCount = 0;
-    topLayer = 3;
-    pool = shuffle(wishes);
-    const delays = shuffle(Array.from({ length: CARD_COUNT }, (_, i) => 30 + i * 55));
-    randomLayout().forEach((pos, i) => {
-      const [text, emoji] = pool[i];
-      makeCard(text, emoji, pos, i, delays[i]);
+  function addParticle(x, y, colors, isLight, isStar) {
+    particles.push({
+      bx: x, by: y, x: x, y: y,
+      r: isStar ? 2.4 + Math.random() * 1.5 : (isLight ? 2.2 + Math.random() * 1.4 : 1.6 + Math.random() * 1.5),
+      color: pick(colors),
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.6 + Math.random() * 1.2,
+      blink: 0.4 + Math.random() * 2.2,
+      light: isLight || isStar,
+      star: !!isStar,
+      blessing: null
     });
   }
 
-  function addOne() {
-    const [text, emoji] = pool[(CARD_COUNT + extraCount) % pool.length];
-    const w = 58 + Math.random() * 26;
-    const pos = [
-      3 + Math.random() * 88,
-      Math.max(2, Math.min(98 - w, 2 + Math.random() * 34)),
-      w,
-      (Math.random() - 0.5) * 4
+  function buildTree() {
+    particles = [];
+    const cx = W / 2;
+    const topY = H * 0.17;
+    const treeH = H * 0.57;
+    const layers = [
+      { top: 0.00, bottom: 0.30, half: 0.16, count: 62 },
+      { top: 0.19, bottom: 0.53, half: 0.24, count: 92 },
+      { top: 0.39, bottom: 0.76, half: 0.32, count: 118 },
+      { top: 0.58, bottom: 0.98, half: 0.40, count: 140 }
     ];
-    makeCard(text, emoji, pos, CARD_COUNT + extraCount);
-    extraCount++;
+
+    layers.forEach(layer => {
+      const apexY = topY + layer.top * treeH;
+      const baseY = topY + layer.bottom * treeH;
+      const halfW = layer.half * W;
+      for (let i = 0; i < layer.count; i++) {
+        let u = Math.random(), v = Math.random();
+        if (u + v > 1) { u = 1 - u; v = 1 - v; }
+        const x = cx + u * (-halfW) + v * halfW;
+        const y = apexY + u * (baseY - apexY) + v * (baseY - apexY);
+        const isLight = Math.random() < 0.13;
+        addParticle(x, y, isLight ? lights : greens, isLight, false);
+      }
+    });
+
+    // 树干
+    const trunkTop = topY + treeH * 0.96;
+    const trunkH = H * 0.065;
+    for (let i = 0; i < 34; i++) {
+      const x = cx + (Math.random() - 0.5) * W * 0.085;
+      const y = trunkTop + Math.random() * trunkH;
+      addParticle(x, y, trunkColors, false, false);
+    }
+
+    // 树顶星星
+    const starY = topY - H * 0.015;
+    for (let i = 0; i < 34; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = Math.sqrt(Math.random()) * Math.min(W, H) * 0.032;
+      addParticle(cx + Math.cos(ang) * rad, starY + Math.sin(ang) * rad, starColors, true, true);
+    }
+
+    // 每颗粒子固定绑定一条祝福语（前 N 颗覆盖全部，之后循环复用）
+    const pool = shuffle(wishes);
+    particles.forEach((p, i) => { p.blessing = pool[i % pool.length]; });
   }
 
-  function openModal(text, emoji) {
+  function resize() {
+    const rect = stage.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    snow = Array.from({ length: 55 }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 0.8 + Math.random() * 2.1,
+      s: 0.25 + Math.random() * 0.75,
+      d: Math.random() * Math.PI * 2
+    }));
+    stars = Array.from({ length: 40 }, () => ({
+      x: Math.random() * W, y: Math.random() * H * 0.6,
+      r: 0.5 + Math.random() * 1.1,
+      phase: Math.random() * Math.PI * 2
+    }));
+    active = null;
+    buildTree();
+  }
+
+  function draw() {
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+
+    // 夜空微星
+    for (const s of stars) {
+      ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t + s.phase));
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 飘雪
+    for (const f of snow) {
+      f.y += f.s;
+      f.x += Math.sin(f.d + t) * 0.22;
+      f.d += 0.006;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 圣诞树粒子
+    for (const p of particles) {
+      const x = p.bx + Math.sin(t * p.speed + p.phase) * 2.2;
+      const y = p.by + Math.cos(t * p.speed * 0.8 + p.phase) * 1.4;
+      p.x = x; p.y = y;
+      const twinkle = p.light ? 0.55 + 0.45 * Math.sin(t * p.blink + p.phase) : 0.82 + 0.18 * Math.sin(t * p.blink + p.phase);
+      const isHot = (p === active || p === hover);
+      if (p.light || isHot) {
+        ctx.globalAlpha = (isHot ? 0.55 : 0.28) * twinkle;
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(x, y, p.r * (isHot ? 5 : 3.2), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = Math.min(1, twinkle + (isHot ? 0.2 : 0));
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(x, y, p.r * (isHot ? 1.7 : 1), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(draw);
+  }
+
+  function findParticle(x, y) {
+    let best = null, bestD = 30;
+    for (const p of particles) {
+      const dx = p.x - x, dy = p.y - y;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+    return best;
+  }
+
+  function openBlessing(p) {
+    active = p;
+    const [text, emoji] = p.blessing;
     mDeco.textContent = emoji;
     mMsg.textContent = text;
     modal.classList.add('on');
@@ -372,70 +347,42 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2200);
   }
 
-  async function share() {
+  canvas.addEventListener('click', e => {
+    const r = canvas.getBoundingClientRect();
+    const p = findParticle(e.clientX - r.left, e.clientY - r.top);
+    if (p) openBlessing(p);
+  });
+  canvas.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    hover = findParticle(e.clientX - r.left, e.clientY - r.top);
+    canvas.style.cursor = hover ? 'pointer' : 'default';
+  });
+  canvas.addEventListener('mouseleave', () => { hover = null; });
+  modal.addEventListener('click', () => modal.classList.remove('on'));
+
+  document.getElementById('btnReplay').addEventListener('click', () => {
+    buildTree();
+    modal.classList.remove('on');
+    active = null;
+    toast('换好啦，再点一点光点吧 🎄');
+  });
+
+  document.getElementById('btnShare').addEventListener('click', async () => {
     const url = location.href.split('?')[0];
-    const data = { title: '圣诞节快乐 · 给你的一屏祝福', text: '点开有惊喜，一屏都是给你的圣诞祝福 🎄', url };
+    const data = { title: '圣诞节快乐 · 粒子圣诞树', text: '点一点树上的光点，每一颗都藏着一句圣诞祝福 🎄', url };
     try {
-      if (navigator.share) {
-        await navigator.share(data);
-        return;
-      }
+      if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(url);
-      toast('链接已复制，快发给朋友吧 🎉');
+      toast('链接已复制，快发给朋友吧 🎄');
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       prompt('复制这个链接分享给朋友：', url);
     }
-  }
-
-  document.getElementById('btnReplay').addEventListener('click', render);
-  document.getElementById('btnMore').addEventListener('click', addOne);
-  document.getElementById('btnShare').addEventListener('click', share);
-  document.getElementById('btnWish').addEventListener('click', () => {
-    const [text, emoji] = wishes[Math.floor(Math.random() * wishes.length)];
-    openModal(text, emoji);
   });
-  modal.addEventListener('click', () => modal.classList.remove('on'));
 
-  // 飘雪动画
-  const canvas = document.getElementById('snow');
-  const ctx = canvas.getContext('2d');
-  let flakes = [];
-  function resize() {
-    const r = stage.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = r.width * dpr;
-    canvas.height = r.height * dpr;
-    canvas.style.width = r.width + 'px';
-    canvas.style.height = r.height + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    flakes = Array.from({ length: 38 }, () => ({
-      x: Math.random() * r.width,
-      y: Math.random() * r.height,
-      r: 1 + Math.random() * 2.4,
-      s: 0.25 + Math.random() * 0.7,
-      d: Math.random() * Math.PI * 2
-    }));
-  }
-  function tick() {
-    const r = stage.getBoundingClientRect();
-    ctx.clearRect(0, 0, r.width, r.height);
-    for (const f of flakes) {
-      f.y += f.s;
-      f.x += Math.sin(f.d) * 0.25;
-      f.d += 0.008;
-      if (f.y > r.height + 5) { f.y = -5; f.x = Math.random() * r.width; }
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,.85)';
-      ctx.fill();
-    }
-    requestAnimationFrame(tick);
-  }
   window.addEventListener('resize', resize);
   resize();
-  tick();
-  render();
+  draw();
 })();
 </script>
 </body>
