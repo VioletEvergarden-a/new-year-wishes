@@ -86,10 +86,11 @@
     color: var(--ink); white-space: normal; overflow-wrap: anywhere;
   }
   .tree-star {
-    position: absolute; left: 50%; top: 10%; width: 42px; height: 42px;
+    position: absolute; left: 0; top: 0; width: 42px; height: 42px;
     margin-left: -21px; margin-top: -21px;
     filter: drop-shadow(0 0 10px rgba(251,191,36,.85));
     z-index: 2; pointer-events: none;
+    transform: translate3d(0, -348px, 0);
   }
   .trunk-card {
     position: absolute; left: 0; top: 0; width: 14px; height: 74px;
@@ -171,8 +172,10 @@
   <canvas id="snow"></canvas>
   <div class="header"><div class="badge">🎄 圣诞节快乐</div></div>
   <div id="scene">
-    <div class="tree-star"><svg viewBox="0 0 100 100" width="42" height="42"><path d="M50 4 L61 36 L95 36 L67 56 L77 90 L50 70 L23 90 L33 56 L5 36 L39 36 Z" fill="#fde047" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/></svg></div>
-    <div id="treeWrap"><div id="tree3d"></div></div>
+    <div id="treeWrap">
+      <div class="tree-star"><svg viewBox="0 0 100 100" width="42" height="42"><path d="M50 4 L61 36 L95 36 L67 56 L77 90 L50 70 L23 90 L33 56 L5 36 L39 36 Z" fill="#fde047" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div id="tree3d"></div>
+    </div>
   </div>
   <div class="tip">轻点卡片查看祝福 · 461 张卡片 · 60 秒转一圈 ✨</div>
   <div class="footer">
